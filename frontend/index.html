@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Video Club – Backoffice Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b2b40 0%, #1a2a3a 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .app-wrapper {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* Login card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            text-align: center;
+            width: 480px;
+            margin: 4rem auto;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-card h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.8rem;
+        }
+
+        .login-card input {
+            width: 100%;
+            background: #1e2f3c;
+            border: none;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-radius: 40px;
+            color: #f0f0f0;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            background: #2a3e4e;
+            box-shadow: 0 0 0 2px #FFB347;
+        }
+
+        .login-card button {
+            background: linear-gradient(95deg, #FFB347, #FF8C42);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1e2a2f;
+            margin-top: 20px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .login-card button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        /* Dashboard principal */
+        .dashboard {
+            background: #fef9ef;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Header coloré */
+        .dash-header {
+            background: #1e2f3c;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #FFB347;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFD966;
+        }
+
+        .user-badge {
+            background: #2e4a5c;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #FFE8C5;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: #C44536;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 30px;
+            color: white;
+            margin-left: 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Tabs modernes */
+        .tabs-modern {
+            display: flex;
+            gap: 0;
+            background: #FFF5E6;
+            padding: 0 1.5rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #FFD699;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4a5b66;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.active {
+            background: #FCE6C4;
+            color: #C95A0F;
+            border-bottom: 3px solid #FF8C42;
+        }
+
+        /* Sections */
+        .tab-pane {
+            display: none;
+            padding: 2rem;
+            background: #FFFAF2;
+            animation: fadeUp 0.2s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #2B4F5C;
+            border-left: 6px solid #FFA559;
+            padding-left: 1rem;
+        }
+
+        /* Formulaires colorés */
+        .form-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: flex-end;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid #FFE0B5;
+        }
+
+        .form-card input, .form-card select {
+            background: #FEF7EC;
+            border: 1px solid #FFCF9A;
+            padding: 10px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            min-width: 170px;
+        }
+
+        .btn-primary {
+            background: #FFA559;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2E2C2A;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #FF8C42;
+        }
+
+        /* Tableaux bien alignés */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            background: white;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th {
+            background: #E9F0F2;
+            color: #2C5A66;
+            padding: 14px 12px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 12px;
+            border-bottom: 1px solid #FFE6CE;
+            color: #2F4F55;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #FFF3E3;
+        }
+
+        /* Largeurs fixes pour alignement parfait */
+        .movies-table th:nth-child(1) { width: 6%; }  /* ID */
+        .movies-table th:nth-child(2) { width: 20%; } /* Titre */
+        .movies-table th:nth-child(3) { width: 30%; } /* Description */
+        .movies-table th:nth-child(4) { width: 10%; } /* Année */
+        .movies-table th:nth-child(5) { width: 15%; } /* Genre */
+        .movies-table th:nth-child(6) { width: 19%; } /* Actions */
+
+        .customers-table th:nth-child(1) { width: 6%; }  /* ID */
+        .customers-table th:nth-child(2) { width: 15%; } /* Prénom */
+        .customers-table th:nth-child(3) { width: 15%; } /* Nom */
+        .customers-table th:nth-child(4) { width: 20%; } /* Téléphone */
+        .customers-table th:nth-child(5) { width: 29%; } /* Email */
+        .customers-table th:nth-child(6) { width: 15%; } /* Actions */
+
+        .copies-table th:nth-child(1) { width: 8%; }
+        .copies-table th:nth-child(2) { width: 30%; }
+        .copies-table th:nth-child(3) { width: 20%; }
+        .copies-table th:nth-child(4) { width: 20%; }
+        .copies-table th:nth-child(5) { width: 22%; }
+
+        .rentals-table th:nth-child(1) { width: 6%; }
+        .rentals-table th:nth-child(2) { width: 15%; }
+        .rentals-table th:nth-child(3) { width: 15%; }
+        .rentals-table th:nth-child(4) { width: 10%; }
+        .rentals-table th:nth-child(5) { width: 10%; }
+        .rentals-table th:nth-child(6) { width: 10%; }
+        .rentals-table th:nth-child(7) { width: 10%; }
+        .rentals-table th:nth-child(8) { width: 10%; }
+        .rentals-table th:nth-child(9) { width: 14%; }
+
+        button.small {
+            background: #DCEDF1;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            margin: 0 3px;
+            cursor: pointer;
+        }
+
+        button.danger {
+            background: #FFDDD6;
+            color: #BC4A2C;
+        }
+
+        button.warning {
+            background: #FFF0D4;
+            color: #C55A1A;
+        }
+
+        /* Barre de recherche */
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 20px 0 25px;
+        }
+
+        .search-row input {
+            background: white;
+            border: 1px solid #FFC78E;
+            padding: 8px 18px;
+            border-radius: 60px;
+            width: 280px;
+        }
+
+        /* Dashboard stats */
+        .stats-grid {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 200px;
+            border-left: 8px solid #FFA559;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #C95A0F;
+        }
+
+        .error {
+            background: #FFDDD6;
+            color: #BC4A2C;
+            padding: 12px;
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- LOGIN -->
+    <div id="loginPanel" class="login-card">
+        <h2><i class="fas fa-film"></i> MY VIDEO CLUB</h2>
+        <input type="email" id="loginEmail" placeholder="Email staff" value="admin@videoclub.com">
+        <input type="password" id="loginPassword" placeholder="Mot de passe" value="password">
+        <button onclick="login()"><i class="fas fa-ticket-alt"></i> ACCÉDER</button>
+        <div id="loginError" style="margin-top: 16px; color:#FFB347;"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="dashboard" style="display:none;">
+        <div class="dash-header">
+            <div class="logo-area">
+                <i class="fas fa-clapperboard"></i>
+                <span>MY VIDEO CLUB · BACKOFFICE</span>
+            </div>
+            <div>
+                <span class="user-badge" id="userInfo"></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Quitter</button>
+            </div>
+        </div>
+
+        <div class="tabs-modern">
+            <button class="tab-btn active" data-tab="movies"><i class="fas fa-video"></i> Films</button>
+            <button class="tab-btn" data-tab="customers"><i class="fas fa-users"></i> Clients</button>
+            <button class="tab-btn" data-tab="copies"><i class="fas fa-compact-disc"></i> Copies</button>
+            <button class="tab-btn" data-tab="rentals"><i class="fas fa-calendar-check"></i> Locations</button>
+            <button class="tab-btn" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
+        </div>
+
+        <!-- Films -->
+        <div id="tab-movies" class="tab-pane active">
+            <h3><i class="fas fa-plus-circle"></i> Ajouter un film</h3>
+            <div class="form-card">
+                <input type="text" id="movieTitle" placeholder="Titre *">
+                <input type="text" id="movieDesc" placeholder="Description">
+                <input type="number" id="movieYear" placeholder="Année">
+                <input type="text" id="movieGenre" placeholder="Genre">
+                <button class="btn-primary" id="submitMovieBtn"><i class="fas fa-save"></i> Ajouter</button>
+            </div>
+            <h3><i class="fas fa-search"></i> Catalogue</h3>
+            <div class="search-row">
+                <input type="text" id="searchMovieInput" placeholder="🔍 Rechercher titre / genre">
+                <button class="btn-primary" onclick="searchMovies()">Rechercher</button>
+                <button class="btn-primary" onclick="resetMovies()">Réinitialiser</button>
+            </div>
+            <div id="moviesList">Chargement...</div>
+        </div>
+
+        <!-- Clients -->
+        <div id="tab-customers" class="tab-pane">
+            <h3><i class="fas fa-user-plus"></i> Nouveau client</h3>
+            <div class="form-card">
+                <input type="text" id="custFirstname" placeholder="Prénom *">
+                <input type="text" id="custLastname" placeholder="Nom *">
+                <input type="text" id="custPhone" placeholder="Téléphone">
+                <input type="email" id="custEmail" placeholder="Email">
+                <button class="btn-primary" id="submitCustomerBtn"><i class="fas fa-user-check"></i> Enregistrer</button>
+            </div>
+            <h3><i class="fas fa-list-ul"></i> Liste des clients</h3>
+            <div id="customersList">Chargement...</div>
+        </div>
+
+        <!-- Copies -->
+        <div id="tab-copies" class="tab-pane">
+            <h3><i class="fas fa-plus-square"></i> Ajouter une copie</h3>
+            <div class="form-card">
+                <input type="number" id="copyMovieId" placeholder="ID du film *">
+                <input type="text" id="copyRef" placeholder="Référence interne">
+                <button class="btn-primary" id="submitCopyBtn"><i class="fas fa-database"></i> Ajouter copie</button>
+            </div>
+            <h3><i class="fas fa-boxes"></i> Inventaire des copies</h3>
+            <div id="copiesList">Chargement...</div>
+        </div>
+
+        <!-- Locations -->
+        <div id="tab-rentals" class="tab-pane">
+            <h3><i class="fas fa-hand-holding-usd"></i> Nouvelle location</h3>
+            <div class="form-card">
+                <input type="number" id="rentalCustomerId" placeholder="ID Client *">
+                <input type="number" id="rentalCopyId" placeholder="ID Copie *">
+                <input type="date" id="rentalDueDate">
+                <button class="btn-primary" id="submitRentalBtn"><i class="fas fa-truck"></i> Louer</button>
+            </div>
+            <h3><i class="fas fa-history"></i> Locations en cours / historiques</h3>
+            <div id="rentalsList">Chargement...</div>
+        </div>
+
+        <!-- Dashboard stats -->
+        <div id="tab-dashboard" class="tab-pane">
+            <h3><i class="fas fa-chart-simple"></i> Statistiques</h3>
+            <div id="dashboardStats">Chargement...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:8000/backend/index.php';
+    let currentUserRole = null;
+
+    async function apiCall(url, options = {}) {
+        const res = await fetch(API_BASE + url, {
+            ...options,
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json', ...options.headers }
+        });
+        if (!res.ok) {
+            let errMsg = `Erreur ${res.status}`;
+            try { const err = await res.json(); errMsg = err.error || errMsg; } catch(e) {}
+            throw new Error(errMsg);
+        }
+        if (res.status === 204) return null;
+        return res.json();
+    }
+
+    async function login() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        try {
+            const data = await apiCall('/api/auth/login', {
+                method: 'POST',
+                body: JSON.stringify({ email, password })
+            });
+            currentUserRole = data.role;
+            document.getElementById('loginPanel').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('userInfo').innerHTML = `<i class="fas fa-user-circle"></i> ${email} (${data.role})`;
+            loadMovies(); loadCustomers(); loadCopies(); loadRentals();
+        } catch(err) {
+            document.getElementById('loginError').innerText = err.message;
+        }
+    }
+
+    async function logout() {
+        await apiCall('/api/auth/logout', { method: 'POST' });
+        location.reload();
+    }
+
+    function canWrite() { return currentUserRole === 'admin' || currentUserRole === 'employee'; }
+    function canDelete() { return currentUserRole === 'admin'; }
+
+    // ---------- MOVIES ----------
+    async function loadMovies() {
+        try {
+            const movies = await apiCall('/api/movies');
+            displayMovies(movies);
+        } catch(err) { document.getElementById('moviesList').innerHTML = `<div class="error">${err.message}</div>`; }
+    }
+    async function searchMovies() {
+        const kw = document.getElementById('searchMovieInput').value;
+        if (!kw) return resetMovies();
+        try {
+            const movies = await apiCall(`/api/movies/search?search=${encodeURIComponent(kw)}`);
+            displayMovies(movies);
+        } catch(err) { document.getElementById('moviesList').innerHTML = `<div class="error">${err.message}</div>`; }
+    }
+    function resetMovies() { document.getElementById('searchMovieInput').value = ''; loadMovies(); }
+
+    function displayMovies(movies) {
+        const html = `<div class="table-wrapper"><table class="movies-table">
+            <thead><tr><th>ID</th><th>Titre</th><th>Description</th><th>Année</th><th>Genre</th><th>Actions</th></tr></thead>
+            <tbody>
+                ${movies.map(m => `<tr>
+                    <td>${m.id}</td>
+                    <td><span id="title-${m.id}">${escapeHtml(m.title)}</span></td>
+                    <td><span id="desc-${m.id}">${escapeHtml(m.description||'')}</span></td>
+                    <td><span id="year-${m.id}">${m.release_year||''}</span></td>
+                    <td><span id="genre-${m.id}">${escapeHtml(m.genre||'')}</span></td>
+                    <td>
+                        ${canWrite() ? `<button class="small" onclick="editMovie(${m.id})"><i class="fas fa-edit"></i> Modifier</button>` : ''}
+                        ${canDelete() ? `<button class="small danger" onclick="deleteMovie(${m.id})"><i class="fas fa-trash"></i> Suppr</button>` : ''}
+                    </td>
+                </tr>`).join('')}
+            </tbody>
+        </table></div>`;
+        document.getElementById('moviesList').innerHTML = html;
+    }
+
+    window.editMovie = async (id) => {
+        const title = prompt("Nouveau titre", document.getElementById(`title-${id}`).innerText);
+        if(!title) return;
+        const desc = prompt("Description", document.getElementById(`desc-${id}`).innerText);
+        const year = prompt("Année", document.getElementById(`year-${id}`).innerText);
+        const genre = prompt("Genre", document.getElementById(`genre-${id}`).innerText);
+        await apiCall(`/api/movies/${id}`, { method:'PUT', body: JSON.stringify({ title, description:desc, release_year: parseInt(year)||null, genre }) });
+        loadMovies();
+    };
+    window.deleteMovie = async (id) => { if(confirm("Supprimer ?")) { await apiCall(`/api/movies/${id}`, { method:'DELETE' }); loadMovies(); } };
+
+    document.getElementById('submitMovieBtn').onclick = async () => {
+        const title = document.getElementById('movieTitle').value;
+        if(!title) return alert("Titre requis");
+        await apiCall('/api/movies', { method:'POST', body: JSON.stringify({
+            title, description: document.getElementById('movieDesc').value,
+            release_year: parseInt(document.getElementById('movieYear').value)||null,
+            genre: document.getElementById('movieGenre').value
+        })});
+        document.getElementById('movieTitle').value = '';
+        document.getElementById('movieDesc').value = '';
+        document.getElementById('movieYear').value = '';
+        document.getElementById('movieGenre').value = '';
+        loadMovies();
+    };
+
+    // ---------- CUSTOMERS avec alignement parfait ----------
+    async function loadCustomers() {
+        try {
+            const customers = await apiCall('/api/customers');
+            const html = `<div class="table-wrapper"><table class="customers-table">
+                <thead><tr><th>ID</th><th>Prénom</th><th>Nom</th><th>Téléphone</th><th>Email</th><th>Actions</th></tr></thead>
+                <tbody>
+                    ${customers.map(c => `<tr>
+                        <td>${c.id}</td>
+                        <td><span id="fn-${c.id}">${escapeHtml(c.first_name)}</span></td>
+                        <td><span id="ln-${c.id}">${escapeHtml(c.last_name)}</span></td>
+                        <td><span id="phone-${c.id}">${escapeHtml(c.phone||'')}</span></td>
+                        <td><span id="email-${c.id}">${escapeHtml(c.email||'')}</span></td>
+                        <td>
+                            ${canWrite() ? `<button class="small" onclick="editCustomer(${c.id})"><i class="fas fa-edit"></i></button>` : ''}
+                            ${canDelete() ? `<button class="small danger" onclick="deleteCustomer(${c.id})"><i class="fas fa-trash"></i></button>` : ''}
+                        </td>
+                    </tr>`).join('')}
+                </tbody>
+            </table></div>`;
+            document.getElementById('customersList').innerHTML = html;
+        } catch(err) { document.getElementById('customersList').innerHTML = `<div class="error">${err.message}</div>`; }
+    }
+
+    window.editCustomer = async (id) => {
+        const fn = prompt("Prénom", document.getElementById(`fn-${id}`).innerText);
+        const ln = prompt("Nom", document.getElementById(`ln-${id}`).innerText);
+        if(!fn || !ln) return;
+        const phone = prompt("Téléphone", document.getElementById(`phone-${id}`).innerText);
+        const email = prompt("Email", document.getElementById(`email-${id}`).innerText);
+        await apiCall(`/api/customers/${id}`, { method:'PUT', body: JSON.stringify({ first_name:fn, last_name:ln, phone, email }) });
+        loadCustomers();
+    };
+    window.deleteCustomer = async (id) => { if(confirm("Supprimer client ?")) { await apiCall(`/api/customers/${id}`, { method:'DELETE' }); loadCustomers(); } };
+    document.getElementById('submitCustomerBtn').onclick = async () => {
+        await apiCall('/api/customers', { method:'POST', body: JSON.stringify({
+            first_name: document.getElementById('custFirstname').value,
+            last_name: document.getElementById('custLastname').value,
+            phone: document.getElementById('custPhone').value,
+            email: document.getElementById('custEmail').value
+        })});
+        document.getElementById('custFirstname').value = '';
+        document.getElementById('custLastname').value = '';
+        document.getElementById('custPhone').value = '';
+        document.getElementById('custEmail').value = '';
+        loadCustomers();
+    };
+
+    // ---------- COPIES ----------
+    async function loadCopies() {
+        try {
+            const copies = await apiCall('/api/copies');
+            const html = `<div class="table-wrapper"><table class="copies-table">
+                <thead><tr><th>ID</th><th>Film</th><th>Réf</th><th>Statut</th><th>Action</th></tr></thead>
+                <tbody>
+                    ${copies.map(c => `<tr>
+                        <td>${c.id}</td>
+                        <td>${escapeHtml(c.movie_title)} (film ${c.movie_id})</td>
+                        <td>${escapeHtml(c.internal_reference||'')}</td>
+                        <td id="status-${c.id}">${c.status}</td>
+                        <td>
+                            ${canWrite() ? `<select id="select-${c.id}">
+                                <option value="available" ${c.status==='available'?'selected':''}>Dispo</option>
+                                <option value="rented" ${c.status==='rented'?'selected':''}>Louée</option>
+                                <option value="inactive" ${c.status==='inactive'?'selected':''}>Inactive</option>
+                            </select>
+                            <button class="small" onclick="changeCopyStatus(${c.id}, document.getElementById('select-${c.id}').value)"><i class="fas fa-sync-alt"></i> MàJ</button>` : c.status}
+                        </td>
+                    </tr>`).join('')}
+                </tbody>
+            </table></div>`;
+            document.getElementById('copiesList').innerHTML = html;
+        } catch(err) { document.getElementById('copiesList').innerHTML = `<div class="error">${err.message}</div>`; }
+    }
+    window.changeCopyStatus = async (copyId, status) => { await apiCall(`/api/copies/${copyId}/status`, { method:'PATCH', body: JSON.stringify({ status }) }); loadCopies(); };
+    document.getElementById('submitCopyBtn').onclick = async () => {
+        await apiCall('/api/copies', { method:'POST', body: JSON.stringify({ movie_id: parseInt(document.getElementById('copyMovieId').value), internal_reference: document.getElementById('copyRef').value }) });
+        document.getElementById('copyMovieId').value = '';
+        document.getElementById('copyRef').value = '';
+        loadCopies();
+    };
+
+    // ---------- RENTALS ----------
+    async function loadRentals() {
+        try {
+            const rentals = await apiCall('/api/rentals');
+            const html = `<div class="table-wrapper"><table class="rentals-table">
+                <thead><tr><th>ID</th><th>Client</th><th>Film</th><th>Copie</th><th>Début</th><th>Prévu</th><th>Retour</th><th>Statut</th><th>Action</th></tr></thead>
+                <tbody>
+                    ${rentals.map(r => `<tr>
+                        <td>${r.id}</td>
+                        <td>${escapeHtml(r.first_name)} ${escapeHtml(r.last_name)}</td>
+                        <td>${escapeHtml(r.movie_title)}</td>
+                        <td>${r.internal_reference || r.copy_id}</td>
+                        <td>${r.rented_at}</td>
+                        <td>${r.due_at}</td>
+                        <td>${r.returned_at || '-'}</td>
+                        <td>${r.status}</td>
+                        <td>${r.status === 'ongoing' && canWrite() ? `<button class="small warning" onclick="returnRental(${r.id})"><i class="fas fa-undo-alt"></i> Retour</button>` : ''}</td>
+                    </tr>`).join('')}
+                </tbody>
+            </table></div>`;
+            document.getElementById('rentalsList').innerHTML = html;
+        } catch(err) { document.getElementById('rentalsList').innerHTML = `<div class="error">${err.message}</div>`; }
+    }
+    window.returnRental = async (id) => { if(confirm("Retour confirmé ?")) { await apiCall(`/api/rentals/${id}/return`, { method:'PATCH' }); loadRentals(); loadCopies(); } };
+    document.getElementById('submitRentalBtn').onclick = async () => {
+        await apiCall('/api/rentals', { method:'POST', body: JSON.stringify({
+            customer_id: parseInt(document.getElementById('rentalCustomerId').value),
+            copy_id: parseInt(document.getElementById('rentalCopyId').value),
+            due_at: document.getElementById('rentalDueDate').value
+        })});
+        document.getElementById('rentalCustomerId').value = '';
+        document.getElementById('rentalCopyId').value = '';
+        document.getElementById('rentalDueDate').value = '';
+        loadRentals(); loadCopies();
+    };
+
+    // ---------- DASHBOARD ----------
+    async function loadDashboard() {
+        try {
+            const stats = await apiCall('/api/dashboard/stats');
+            const html = `<div class="stats-grid">
+                            <div class="stat-card"><div class="stat-number">${stats.ongoing_rentals}</div><div><i class="fas fa-hourglass-half"></i> Locations en cours</div></div>
+                            <div class="stat-card"><div class="stat-number">${stats.late_rentals}</div><div><i class="fas fa-clock"></i> En retard</div></div>
+                         </div>
+                         <div class="stat-card"><h4><i class="fas fa-trophy"></i> Top 3 films</h4><ul>${stats.top_movies.map(m => `<li><strong>${escapeHtml(m.title)}</strong> – ${m.rental_count} fois loué</li>`).join('')}</ul></div>`;
+            document.getElementById('dashboardStats').innerHTML = html;
+        } catch(err) { document.getElementById('dashboardStats').innerHTML = `<div class="error">${err.message}</div>`; }
+    }
+
+    // TABS
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.dataset.tab;
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if(tabId === 'movies') loadMovies();
+            if(tabId === 'customers') loadCustomers();
+            if(tabId === 'copies') loadCopies();
+            if(tabId === 'rentals') loadRentals();
+            if(tabId === 'dashboard') loadDashboard();
+        });
+    });
+
+    function escapeHtml(str) { return str ? String(str).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])) : ''; }
+
+    (async () => {
+        try {
+            const user = await apiCall('/api/auth/me');
+            if(user?.id) {
+                currentUserRole = user.role;
+                document.getElementById('loginPanel').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                document.getElementById('userInfo').innerHTML = `<i class="fas fa-user-circle"></i> ${user.email} (${user.role})`;
+                loadMovies(); loadCustomers(); loadCopies(); loadRentals();
+            }
+        } catch(e) {}
+    })();
+</script>
+</body>
+</html>
